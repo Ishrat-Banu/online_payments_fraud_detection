@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+.login-wrap{
+max-width:520px;
+margin:40px auto;
+}
+.hero{
+background:linear-gradient(135deg, rgba(20,184,166,.2), rgba(18,50,79,.9));
+border:1px solid rgba(20,184,166,.35);
+border-radius:18px;
+padding:28px;
+margin-bottom:20px;
+}
+.title{
+font-size:28px;
+font-weight:600;
+margin-bottom:8px;
+}
+.sub{
+color:var(--muted);
+font-size:15px;
+}
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:10px;
+color:var(--muted);
+font-size:13px;
+}
+.ghost{
+background:transparent;
+border:1px solid rgba(159,179,200,.35);
+color:#E6EEF8;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+}
+.ghost:hover{
+border-color:var(--accent);
+color:#7EE9D9;
+}
+.alert{
+padding:12px 14px;
+border-radius:12px;
+font-size:14px;
+border:1px solid rgba(239,68,68,.45);
+background:rgba(239,68,68,.12);
+color:#FCA5A5;
+}
+@media (max-width: 720px){
+.login-wrap{
+margin:20px auto;
+}
+}
+</style>
+
+<div class="login-wrap">
+  <div class="hero">
+    <div class="title">Welcome Back</div>
+    <div class="sub">Sign in to access fraud intelligence and monitoring controls.</div>
+  </div>
+
+  <div class="card">
+    {% if error %}
+    <div class="alert" style="margin-bottom:14px;">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/login">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="analyst@finguard.ai" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+
+      <button class="btn" type="submit" style="width:100%;">Sign In</button>
+
+      <div class="row">
+        <label style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" checked>
+          Remember me
+        </label>
+        <a class="ghost" href="/signup" style="text-decoration:none;">Create account</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

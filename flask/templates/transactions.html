@@ -1,0 +1,199 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+.page-header{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:20px;
+margin-bottom:26px;
+}
+.page-title{
+font-size:28px;
+font-weight:600;
+margin-bottom:6px;
+}
+.page-sub{
+color:var(--muted);
+font-size:15px;
+}
+.filters{
+display:grid;
+grid-template-columns:1.2fr 1fr 1fr 1fr 160px;
+gap:14px;
+margin-bottom:18px;
+}
+.tag{
+padding:4px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:500;
+background:rgba(0,209,178,.18);
+color:#7EE9D9;
+}
+.tag.bad{
+background:rgba(239,68,68,.2);
+color:#FCA5A5;
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+th, td{
+padding:14px 12px;
+text-align:left;
+}
+thead tr{
+color:var(--muted);
+border-bottom:1px solid var(--border);
+}
+tbody tr{
+border-bottom:1px solid var(--border);
+}
+.empty{
+padding:28px;
+border-radius:16px;
+border:1px dashed rgba(159,179,200,.35);
+text-align:center;
+color:var(--muted);
+}
+.toolbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:14px;
+}
+.pill{
+background:rgba(0,209,178,.15);
+color:#7EE9D9;
+padding:8px 12px;
+border-radius:999px;
+font-size:12px;
+border:1px solid rgba(0,209,178,.35);
+}
+@media (max-width: 1100px){
+.filters{
+grid-template-columns:1fr 1fr;
+}
+}
+@media (max-width: 720px){
+.filters{
+grid-template-columns:1fr;
+}
+}
+</style>
+
+{% set txns = transactions or [] %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Transactions</div>
+    <div class="page-sub">Monitor high-volume flows and review flagged activity in real time.</div>
+  </div>
+  <div class="pill">Live Stream</div>
+</div>
+
+<div class="card" style="margin-bottom:22px;">
+  <div class="toolbar">
+    <h2>Filters</h2>
+    <span class="tag">Smart search enabled</span>
+  </div>
+  <form method="get" action="/transactions">
+    <div class="filters">
+      <div>
+        <label>Search</label>
+        <input type="text" name="search" value="{{ filter_search or '' }}" placeholder="Account, transaction ID, or amount">
+      </div>
+      <div>
+        <label>Type</label>
+        <select name="type">
+          <option value="">All Types</option>
+          <option value="CASH_OUT" {% if filter_type == 'CASH_OUT' %}selected{% endif %}>CASH_OUT</option>
+          <option value="CASH_IN" {% if filter_type == 'CASH_IN' %}selected{% endif %}>CASH_IN</option>
+          <option value="DEBIT" {% if filter_type == 'DEBIT' %}selected{% endif %}>DEBIT</option>
+          <option value="PAYMENT" {% if filter_type == 'PAYMENT' %}selected{% endif %}>PAYMENT</option>
+          <option value="TRANSFER" {% if filter_type == 'TRANSFER' %}selected{% endif %}>TRANSFER</option>
+        </select>
+      </div>
+      <div>
+        <label>Risk</label>
+        <select name="risk">
+          <option value="">All Risk Levels</option>
+          <option value="safe" {% if filter_risk == 'safe' %}selected{% endif %}>Safe</option>
+          <option value="fraud" {% if filter_risk == 'fraud' %}selected{% endif %}>Fraud</option>
+        </select>
+      </div>
+      <div>
+        <label>Source</label>
+        <select name="source">
+          <option value="dataset" {% if filter_source == 'dataset' %}selected{% endif %}>CSV Dataset</option>
+          <option value="logs" {% if filter_source == 'logs' %}selected{% endif %}>My Scans</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="btn" type="submit" style="width:100%;">Apply</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <h2>Live Feed</h2>
+    <span class="tag">{{ txns|length }} records</span>
+  </div>
+
+  {% if txns|length == 0 %}
+  <div class="empty">No transactions available yet. Connect a data source to begin monitoring.</div>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        {% if filter_source == 'dataset' %}
+        <th>Row</th>
+        {% endif %}
+        <th>Time</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Risk</th>
+        {% if filter_source == 'dataset' %}
+        <th>Actual</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for txn in txns %}
+      <tr>
+        {% if filter_source == 'dataset' %}
+        <td>#{{ txn.row }}</td>
+        {% endif %}
+        <td>{{ txn.time }}</td>
+        <td>{{ txn.type }}</td>
+        <td>${{ txn.amount }}</td>
+        <td>
+          {% if txn.prediction == 1 %}
+          <span class="tag bad">Fraud</span>
+          {% else %}
+          <span class="tag">Safe</span>
+          {% endif %}
+        </td>
+        {% if filter_source == 'dataset' %}
+        <td>
+          {% if txn.actual == 1 %}
+          <span class="tag bad">Fraud</span>
+          {% else %}
+          <span class="tag">Safe</span>
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+{% endblock %}

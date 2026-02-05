@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+.page-header{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:20px;
+margin-bottom:26px;
+}
+.page-title{
+font-size:28px;
+font-weight:600;
+margin-bottom:6px;
+}
+.page-sub{
+color:var(--muted);
+font-size:15px;
+}
+.pill{
+background:rgba(0,209,178,.14);
+color:#7EE9D9;
+padding:8px 12px;
+border-radius:999px;
+font-size:12px;
+border:1px solid rgba(0,209,178,.35);
+}
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:24px;
+}
+.metric{
+font-size:26px;
+font-weight:600;
+margin:8px 0 4px;
+}
+.tag{
+padding:4px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:500;
+background:rgba(0,209,178,.18);
+color:#7EE9D9;
+}
+.tag.bad{
+background:rgba(239,68,68,.2);
+color:#FCA5A5;
+}
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:24px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+th, td{
+padding:14px 12px;
+text-align:left;
+}
+thead tr{
+color:var(--muted);
+border-bottom:1px solid var(--border);
+}
+tbody tr{
+border-bottom:1px solid var(--border);
+}
+@media (max-width: 1200px){
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+.grid{
+grid-template-columns:1fr;
+}
+}
+@media (max-width: 720px){
+.stats-grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+
+{% set risk = (fraud_txn / total_txn) * 100 if total_txn else 0 %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Risk Intelligence Dashboard</div>
+    <div class="page-sub">Live overview of transaction volume, fraud rate, and system health.</div>
+  </div>
+  <div class="pill">Status: Healthy</div>
+</div>
+
+<div class="stats-grid">
+  <div class="card">
+    <div class="page-sub">Total Transactions</div>
+    <div class="metric">{{ total_txn }}</div>
+    <div class="page-sub">System volume</div>
+  </div>
+
+  <div class="card">
+    <div class="page-sub">Fraud Alerts</div>
+    <div class="metric" style="color:#FCA5A5;">{{ fraud_txn }}</div>
+    <div class="page-sub">Requires investigation</div>
+  </div>
+
+  <div class="card">
+    <div class="page-sub">Fraud Rate</div>
+    <div class="metric" style="color:#7EE9D9;">{{ risk | round(2) }}%</div>
+    <div class="page-sub">Model effectiveness</div>
+  </div>
+
+  <div class="card">
+    <div class="page-sub">System Status</div>
+    <div class="metric" style="color:#7EE9D9;">Secure</div>
+    <div class="page-sub">All services operational</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2 style="margin-bottom:16px;">Recent Transactions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in recent_txn %}
+        <tr>
+          <td>${{ txn.amount }}</td>
+          <td>{{ txn.type }}</td>
+          <td>
+            {% if txn.isFraud == 1 %}
+            <span class="tag bad">Fraud</span>
+            {% else %}
+            <span class="tag">Safe</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:14px;">System Risk Level</h2>
+
+    {% if risk > 5 %}
+    <div style="font-size:22px; font-weight:600; color:#FCA5A5;">HIGH</div>
+    <div class="page-sub" style="margin-top:6px;">Elevated fraud activity detected.</div>
+    {% elif risk > 2 %}
+    <div style="font-size:22px; font-weight:600; color:#FCD34D;">MODERATE</div>
+    <div class="page-sub" style="margin-top:6px;">Fraud patterns slightly above baseline.</div>
+    {% else %}
+    <div style="font-size:22px; font-weight:600; color:#7EE9D9;">LOW</div>
+    <div class="page-sub" style="margin-top:6px;">Transaction behavior within normal range.</div>
+    {% endif %}
+
+    <div style="margin-top:16px; color:var(--muted);">
+      Fraud Rate:
+      <strong style="color:var(--text);">{{ risk | round(2) }}%</strong>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

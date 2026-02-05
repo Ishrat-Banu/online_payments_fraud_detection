@@ -1,0 +1,152 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+.page-header{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:20px;
+margin-bottom:26px;
+}
+.page-title{
+font-size:28px;
+font-weight:600;
+margin-bottom:6px;
+}
+.page-sub{
+color:var(--muted);
+font-size:15px;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+}
+.profile-card{
+background:linear-gradient(135deg, rgba(0,209,178,.16), rgba(18,50,79,.85));
+border:1px solid rgba(0,209,178,.3);
+}
+.avatar{
+width:64px;
+height:64px;
+border-radius:16px;
+background:linear-gradient(135deg, #14B8A6, #0EA5E9);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+color:white;
+}
+.label{
+font-size:13px;
+color:var(--muted);
+margin-bottom:6px;
+}
+.value{
+font-size:16px;
+font-weight:500;
+}
+.toggle{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid var(--border);
+}
+.toggle:last-child{
+border-bottom:none;
+}
+.pill{
+background:rgba(0,209,178,.15);
+color:#7EE9D9;
+padding:8px 12px;
+border-radius:999px;
+font-size:12px;
+border:1px solid rgba(0,209,178,.35);
+}
+.input-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+@media (max-width: 980px){
+.grid{
+grid-template-columns:1fr;
+}
+.input-row{
+grid-template-columns:1fr;
+}
+}
+</style>
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Profile</div>
+    <div class="page-sub">Manage analyst settings, contact details, and security preferences.</div>
+  </div>
+  <div class="pill">Secure Account</div>
+</div>
+
+<div class="grid">
+  <div class="card profile-card">
+    <div style="display:flex; gap:16px; align-items:center; margin-bottom:18px;">
+      <div class="avatar">{{ (user_name or "FA")[:2] }}</div>
+      <div>
+        <div style="font-size:20px; font-weight:600;">{{ user_name or "Fraud Analyst" }}</div>
+        <div class="page-sub">{{ user_role or "Risk Operations" }}</div>
+      </div>
+    </div>
+
+    <div class="input-row" style="margin-top:18px;">
+      <div>
+        <div class="label">Email</div>
+        <div class="value">{{ user_email or "analyst@finguard.ai" }}</div>
+      </div>
+      <div>
+        <div class="label">Phone</div>
+        <div class="value">{{ user_phone or "+1 (555) 018-8844" }}</div>
+      </div>
+      <div>
+        <div class="label">Team</div>
+        <div class="value">{{ user_team or "Transaction Intelligence" }}</div>
+      </div>
+      <div>
+        <div class="label">Region</div>
+        <div class="value">{{ user_region or "North America" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:10px;">Preferences</h2>
+    <div class="page-sub" style="margin-bottom:14px;">Control how alerts and audits are handled.</div>
+
+    <div class="toggle">
+      <div>
+        <div class="value">Realtime Fraud Alerts</div>
+        <div class="page-sub">Notify instantly when high risk activity appears.</div>
+      </div>
+      <input type="checkbox" checked>
+    </div>
+
+    <div class="toggle">
+      <div>
+        <div class="value">Daily Audit Summary</div>
+        <div class="page-sub">Send a consolidated report at end of day.</div>
+      </div>
+      <input type="checkbox" checked>
+    </div>
+
+    <div class="toggle">
+      <div>
+        <div class="value">Two-Factor Verification</div>
+        <div class="page-sub">Require verification for admin actions.</div>
+      </div>
+      <input type="checkbox">
+    </div>
+  </div>
+</div>
+
+{% endblock %}
