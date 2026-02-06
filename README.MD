@@ -1,6 +1,41 @@
-FinGuard AI, Financial Fraud Intelligence Platform  FinGuard AI is a production-style fraud detection platform that simulates how modern financial institutions monitor, analyze, and prevent suspicious transactions.  Built with Flask, XGBoost, and SQLite, the system demonstrates end-to-end machine learning deployment, from model inference to persistent audit logging and risk visualization.  This is not just a trained model. It is a fully functional fraud monitoring system.  Overview  FinGuard AI focuses on the practical side of machine learning by embedding a fraud detection model inside a working web application.  The platform enables users to scan transactions, receive probability-based risk scores, and review decisions through a structured audit trail. It mirrors the architecture commonly used in internal financial risk platforms.  Key Features Real-Time Fraud Detection  Instant transaction scanning with live model predictions  Probability-based risk scoring  Configurable fraud detection threshold  Persistent Audit Trail  Every transaction scan is stored in SQLite  User-specific activity history  Timestamped fraud decisions for traceability  Transactions Explorer  Search across large dataset records  Compare predicted vs actual fraud labels  Filter transactions by risk level  Toggle between dataset transactions and user-generated scans  User Authentication  Secure signup and login  PBKDF2 password hashing  Session-based authentication  Risk Monitoring Dashboard  Live fraud metrics  Detection rate visualization  System health indicators 
-System Architecture
-.
+FinGuard AI: Financial Fraud Intelligence Platform
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FinGuard AI is a production-style fraud detection platform that simulates how modern financial institutions monitor, analyze, and prevent suspicious transactions. Built with Flask, XGBoost, and SQLite, the system demonstrates end-to-end machine learning deployment, from model inference to persistent audit logging and risk visualization. This is not just a trained model; it is a fully functional fraud monitoring system.
+
+Overview:
+FinGuard AI focuses on the practical side of machine learning by embedding a fraud detection model inside a working web application. The platform enables users to scan transactions, receive probability-based risk scores, and review decisions through a structured audit trail. It mirrors the architecture commonly used in internal financial risk platforms.
+
+Key Features:
+
+Real-Time Fraud Detection:
+Instant transaction scanning with live model predictions
+Probability-based risk scoring
+Configurable fraud detection threshold
+
+Persistent Audit Trail:
+Every transaction scan is stored in SQLite
+User-specific activity history
+Timestamped fraud decisions for traceability
+
+Transactions Explorer:
+Search across large dataset records
+Compare predicted vs. actual fraud labels
+Filter transactions by risk level
+Toggle between dataset transactions and user-generated scans
+
+User Authentication:  
+Secure signup and login
+PBKDF2 password hashing
+
+Session-based authentication:
+Risk Monitoring Dashboard  
+Live fraud metrics
+Detection rate visualization
+System health indicators
+
+System Architecture:
+
+
 ├── README.md
 ├── data
 │   └── PS_20174392719_1491204439457_log.csv
@@ -22,7 +57,6 @@ System Architecture
 ├── requirements.txt
 └── training
     └── ONLINE_PAYMENTS_FRAUD_DETECTION.ipynb
-
 
 Project Structure Highlights:
 flask/ – Application server, routes, templates, and database
@@ -78,4 +112,4 @@ Machine Learning: XGBoost
 Database: SQLite
 Authentication: PBKDF2 hashing
 Frontend: Jinja templates
-# online_payments_fraud_detection
+
